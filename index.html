@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" 
+
+content="width=device-width,initial-scale=1" />
+  <title>The E-Millennial Store — Demo</title>
+
+  <style>
+    /* ---------- Basic Reset ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #111114;
+      color: #eee;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- Header / Intro ---------- */
+
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 14px 20px;
+      background: #f28c28;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .logo { font-weight: 800;
+       letter-spacing: 1px;
+        font-size: 1.2rem; background:#fff2e6;
+        color:#d96400;padding:6px 10px;
+        border-radius:6px;
+      }
+    nav.site-nav { display:flex; 
+      gap: 12px;
+       align-items:center; 
+      }
+    nav.site-nav a { font-weight:700;
+       color: white; 
+      }
+    .cart-btn { display:flex; 
+      gap:8px; align-items:center; 
+
+background:rgba(255,255,255,0.12);
+ padding:8px 10px; border-radius:10px;
+  cursor:pointer; 
+}
+    .cart-count { 
+      background:#fff;
+       color:#d96400; 
+       min-width:22px; 
+       height:22px; display:inline-flex;
+        align-items:center; 
+        justify-content:center;
+         border-radius:999px; 
+         font-weight:700; 
+        }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(180deg,#ffe9d0 0,#ffe5cc 100%);
+      color:#d96400;
+      text-align:center;
+      padding:48px 16px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); 
+      letter-spacing:1px;
+       margin-bottom:12px;
+        font-weight:800;}
+    .hero p { max-width:760px;
+       margin: 0 auto 18px;
+        color: #5a4d40;
+       }
+
+    .btn { 
+      background:#d96400;
+       color:white;
+        border:none;
+         padding:10px 16px; 
+         border-radius:8px; 
+         cursor:pointer;
+          font-weight:700;
+         }
+    .btn.secondary { 
+      background: transparent; 
+      color: #d96400;
+      border: 2px solid #d96400; 
+    }
+
+    /* ---------- About ---------- */
+    .about {
+       padding:24px 16px;
+       background:#0f0f10;
+        color:#ddd; 
+        text-align:center;
+       }
+    .about .box {
+       max-width:900px;
+       margin:0 auto;
+        background:#1a1a1b;
+         padding:18px;
+          border-radius:10px;
+           border:1px solid rgba(255,255,255,0.03);
+           }
+
+    /* ---------- Shop ---------- */
+    section.shop {
+       padding:28px 12px 60px; 
+    }
+    section.shop h2 {
+       text-align:center;
+      color:#fff;
+       margin-bottom:16px;
+        font-size:1.4rem; 
+      }
+    .products {
+
+      display:grid;
+      gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+      max-width:1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #efefef; color:#111;
+      border-radius:12px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:center;
+      box-shadow:0 6px 16px rgba(0,0,0,0.12);
+      position:relative;
+    }
+    .card img { width:100%; 
+      height:150px; 
+      object-fit:cover; 
+      border-radius:8px; 
+    }
+    .card h3 { 
+      margin-top:6px;
+       font-size:0.95rem;
+        text-align:center;
+      }
+
+   /* .price { font-weight:800; margin-top:6px; color:#2b2b2b;}*/
+    .card .product-actions {
+       display:flex;
+       gap:8px;
+        width:100%;
+         align-items:center; 
+         justify-content:center;
+          margin-top:auto;
+        }
+    .product-actions button { 
+      flex:1;
+       padding:8px 6px;
+        border-radius:6px;
+         border:1px solid rgba(0,0,0,0.08);
+          cursor:pointer;
+           font-weight:700;
+          }
+    .add-to-cart { 
+      background:#d96400;
+       color:white; 
+       border:none; 
+      }
+    .remove-from-cart { 
+      background:transparent;
+       border:2px solid #d96400;
+        color:#d96400; }
+    /*---------------------added------------*/
+    .card { 
+      position:relative; border-radius:10px;
+       overflow:hidden;
+        background:#222;
+       }
+    .card img { 
+      width:100%;
+       height:200px; object-fit:cover;
+        display:block; 
+        transition:filter .3s ease;
+       }
+    .card h3 {
+       text-align:center; 
+      padding:10px; 
+    }
+
+    .overlay {
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  text-align: center;
+  pointer-events: none; /* overlay ignores clicks */
+}
+.product:hover .overlay {
+  opacity: 1;
+  pointer-events: auto; /* allow interaction 
+
+when visible */
+}
+.overlay button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background: #ff9800;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  pointer-events: auto; /* button always clickable */
+}
+.overlay button:hover {
+  background: #e68900;
+}
+    .card:hover img { 
+      filter:blur(3px); 
+    }
+    .card:hover .overlay { 
+      opacity:1; 
+    }
+
+
+    /* overlay price badge for demo */
+   /* .badge-price { position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.55); color:white; padding:6px 8px; border-radius:8px; font-weight:700; font-size:0.9rem;}*/
+
+    /* ---------- Footer ---------- */
+    footer.site-footer { 
+      text-align:center;
+       padding:18px;
+        color:#ddd;
+         background:#0b0b0c; 
+         border-top:1px solid rgba(255,255,255,0.03);
+         }
+
+    /* ---------- Cart Modal ---------- */
+    .modal-backdrop { 
+      position:fixed;
+       inset:0;
+        background:rgba(0,0,0,0.6);
+         display:none;
+          align-items:center;
+     justify-content:center;
+     z-index:60; padding:20px;}
+    .modal { background:#fff;
+       color:#111;
+        width:100%; 
+        max-width:760px;
+         border-radius:10px;
+          padding:18px; 
+          max-height:90vh;
+           overflow:auto; 
+          }
+    .modal h3 {
+       margin-bottom:10px; 
+    }
+    .cart-list { display:flex; 
+      flex-direction:column; 
+      gap:12px; 
+      margin-bottom:12px; 
+    }
+    .cart-item { display:flex;
+       gap:12px; 
+       align-items:center;
+        border:1px solid rgba(0,0,0,0.06);
+         padding:8px;
+          border-radius:8px;
+         }
+    .cart-item img {
+       width:72px;
+       height:54px;
+        object-fit:cover;
+         border-radius:6px;
+         }
+    .ci-meta { flex:1;
+     }
+    .qty-controls { 
+      display:flex; 
+      gap:8px; 
+      align-items:center; 
+    }
+    .qty-controls button { 
+      padding:6px 8px;
+       font-weight:700;
+        border-radius:6px;
+         cursor:pointer; 
+        }
+    .summary-row { 
+      display:flex;
+       justify-content:space-between;
+        align-items:center;
+         padding:10px 0;
+          border-top:1px dashed rgba(0,0,0,0.06);
+           margin-top:10px; 
+           font-weight:700; 
+          }
+
+    /* ---------- Checkout Form ---------- */
+    .checkout-form { 
+      display:grid;
+       grid-template-columns: 1fr 1fr;
+        gap:10px;
+         margin-top:12px; 
+        }
+    .checkout-form input, .checkout-form select { 
+      padding:8px;
+       border-radius:8px; 
+       border:1px solid #ddd; 
+       width:100%;
+       }
+
+    .form-full {
+       grid-column: 1 / -1;
+     }
+
+    /* ---------- Summary Modal ---------- */
+    .summary-success { 
+      text-align:left;
+     }
+
+    /* ---------- Utility ---------- */
+    .muted { 
+      color: #666;
+       font-size:0.95rem; 
+      }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1000px) {
+      .products {
+         grid-template-columns: repeat(2, 1fr); max-width:900px; 
+      }
+    }
+    @media (max-width:640px) {
+      nav.site-nav { display:none; }
+      .hero { padding:36px 12px; }
+      .products { grid-template-columns: 1fr;
+         padding: 0 8px; 
+        }
+      .checkout-form { grid-template-columns: 1fr;
+       }
+      .cart-btn { padding:7px 10px; 
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Header / Intro -->
+  <header class="site-header">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="logo">EMS</div>
+      <nav class="site-nav">
+        <a href="#intro">Intro</a>
+        <a href="#about">About</a>
+        <a href="#shop">Shop</a>
+      </nav>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn secondary" id="scrollShop">SHOP</button>
+      <div class="cart-btn" id="openCartBtn" title="Open cart">
+        <svg width="18" height="18" 
+
+viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M3 3h2l.4 2M7 13h10l3-8H6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1.4" fill="#fff"/><circle cx="18" cy="20" r="1.4" fill="#fff"/>
+        </svg>
+        <div class="cart-count" id="cart-count">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section class="hero" id="intro">
+    <h1>THE E-MILLENNIAL STORE</h1>
+    <p>Gadgets every Millennial & Gen-Z would love — phones, laptops, watches and more. Explore, add to cart and 
+
+checkout with Paystack (test mode).</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;">
+      <button class="btn" id="cta-shop">SHOP NOW</button>
+      <a href="#about" class="btn secondary">LEARN MORE</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="box">
+      <h2 style="color:#fff;text-align:center;margin-bottom:8px;">About E-Millennial Store</h2>
+      <p class="muted">E-Millennial Store is a demonstration online store for gadgets. The example includes full cart functionality, quantity control, form validation, Paystack test checkout and a post-payment summary. Use this as a 
+
+starting point for a production store.</p>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <h2>OUR GADGETS</h2>
+
+    <div class="products" id="productsContainer">
+      <!-- Product cards are injected by JS for convenience -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>EMS © <span id="year"></span> — Designed & Created by Frontend Ninja</div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <h3 id="cartTitle">Shopping Cart</h3>
+      <div class="cart-list" id="cartList">
+        <!-- cart items injected -->
+      </div>
+
+      <div class="summary-row">
+        <div>Total</div>
+        <div id="cartTotal">₦0</div>
+      </div>
+
+      <!-- Checkout form -->
+      <form id="checkoutForm" class="checkout-form" autocomplete="on" novalidate>
+        <input name="firstName" id="firstName" placeholder="First name" required />
+
+        <input name="lastName" id="lastName" placeholder="Last name" required />
+        <input name="email" id="email" type="email" placeholder="Email" class="form-full" required />
+        <input name="phone" id="phone" placeholder="Phone number" class="form-full" required />
+        <input name="address" id="address" placeholder="Delivery address" class="form-full" required />
+        <select name="delivery" id="delivery" class="form-full" required>
+          <option value="">Select delivery option</option>
+          <option value="standard">Standard (₦0)</option>
+          <option value="express">Express (₦2,500)</option>
+        </select>
+
+        <div class="form-full" 
+
+style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" id="payNow" class="btn" style="min-width:140px;">Pay with Paystack</button>
+          <button type="button" id="closeCart" class="btn secondary" style="min-width:120px;">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Summary Modal (after successful payment) -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal summary-success" role="dialog" aria-modal="true">
+      <h3 id="summaryTitle">Thank you</h3>
+      <div id="summaryContent"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+        <button id="closeSummary" class="btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paystack inline script -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <script>
+  /* -------------- Sample product data -------------- */
+  const PRODUCTS = [
+      { id:'p1', title:'SAMSUNG TV', price:250000, img:'images/product1.png' },
+      { id:'p2', title:'PIXEL 4a', price:95000, img:'images/product2.png' },
+      { id:'p3', title:'PS 5', price:400000, img:'images/product3.png' },
+      { id:'p4', title:'MACBOOK AIR', price:800000, img:'images/product4.png' },
+      { id:'p5', title:'APPLE WATCH', price:95000, img:'images/product5.png' },
+      { id:'p6', title:'AIR PODS', price:45000, img:'images/product6.png' }
+    ];
+
+  /* -------------- App state -------------- */
+  // cart stored as object: { productId: { product: {...}, qty: n } }
+  let CART = {};
+
+  // Try load saved cart from localStorage
+  try {
+    const saved = JSON.parse(localStorage.getItem('ems_cart_v1') || '{}');
+
+    // validate shape
+    if (saved && typeof saved === 'object') CART = saved;
+  } catch(e) { CART = {}; }
+
+  /* -------------- Utility helpers -------------- */
+  const formatCurrency = (n) => {
+    return '₦' + Number(n).toLocaleString('en-NG', { maximumFractionDigits: 0 });
+  };
+
+  const saveCart = () => {
+    localStorage.setItem('ems_cart_v1', JSON.stringify(CART));
+  };
+
+  function updateCartCountUI() {
+    const count = Object.keys(CART).length; // number of distinct items
+    document.getElementById('cart-count').textContent = count;
+
+  }
+
+  function calculateCartTotal(deliveryOption = 'standard') {
+    let total = 0;
+    for (const id in CART) {
+      const entry = CART[id];
+      total += entry.product.price * entry.qty;
+    }
+    // delivery cost if chosen
+    if (deliveryOption === 'express') total += 2500;
+    return total;
+  }
+
+  /* -------------- Render products ---------- */
+  const productsContainer = document.getElementById('productsContainer');
+  function renderProducts() {
+    productsContainer.innerHTML = '';
+    for (const p of PRODUCTS) {
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        /*------------<div class="badge-price">${formatCurrency(p.price)}</div>---------*/
+        <img loading="lazy" src="${p.img}" alt="${p.title}">
+        <div class="overlay">${formatCurrency(p.price)} 
+            </div>
+        <h3>${p.title}</h3>
+        <div class="product-actions">
+          <button class="add-to-cart" data-id="${p.id}">${CART[p.id] ? 'REMOVE FROM CART' : 'ADD TO CART'}</button>
+        </div>
+      `;
+      productsContainer.appendChild(card);
+    }
+  }
+
+  /* -------------- Add/Remove product handlers ---------- */
+  function toggleProductInCart(id) {
+
+    if (CART[id]) {
+      // remove
+      delete CART[id];
+    } else {
+      const product = PRODUCTS.find(p=>p.id===id);
+      CART[id] = { product, qty: 1 };
+    }
+    saveCart();
+    renderProducts();
+    updateCartCountUI();
+  }
+
+  productsContainer.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-id]');
+    if (!btn) return;
+    const id = btn.getAttribute('data-id');
+    toggleProductInCart(id);
+  });
+
+
+  /* -------------- Cart modal UI ---------- */
+  const cartModal = document.getElementById('cartModal');
+  const cartList = document.getElementById('cartList');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function openCartModal() {
+    renderCartList();
+    cartModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCartModal() {
+    cartModal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('openCartBtn').addEventListener('click', openCartModal);
+
+  document.getElementById('closeCart').addEventListener('click', closeCartModal);
+  cartModal.addEventListener('click', (ev) => {
+    if (ev.target === cartModal) closeCartModal();
+  });
+
+  // scroll shop buttons
+  document.getElementById('cta-shop').addEventListener('click', ()=>document.getElementById('shop').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('scrollShop').addEventListener('click', ()=>document.getElementById('shop').scrollIntoView({behavior:'smooth'}));
+
+  function renderCartList() {
+    cartList.innerHTML = '';
+
+    const keys = Object.keys(CART);
+    if (keys.length === 0) {
+      cartList.innerHTML = '<div class="muted" style="padding:10px">Your cart is empty. Add products from the Shop.</div>';
+      cartTotalEl.textContent = formatCurrency(0);
+      return;
+    }
+
+    for (const id of keys) {
+      const entry = CART[id];
+      const item = document.createElement('div');
+      item.className = 'cart-item';
+      item.innerHTML = `
+        <img src="${entry.product.img}" alt="${entry.product.title}">
+        <div class="ci-meta">
+          <div style="font-weight:800">${entry.product.title}</div>
+          <div class="muted">Unit: $
+
+{formatCurrency(entry.product.price)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div class="qty-controls" data-id="${id}">
+            <button class="qty-dec">−</button>
+            <div class="qty-value" style="min-width:24px;text-align:center;">${entry.qty}</div>
+            <button class="qty-inc">+</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn remove-btn" data-remove="${id}" style="background:#fff;border:1px solid #e1e1e1;color:#d96400;padding:6px 8px;">Remove</button>
+          </div>
+        </div>
+
+`;
+      cartList.appendChild(item);
+    }
+
+    // update total
+    const total = calculateCartTotal(document.getElementById('delivery').value || 'standard');
+    cartTotalEl.textContent = formatCurrency(total);
+  }
+
+  // quantity and remove handlers inside cart
+  cartList.addEventListener('click', (e) => {
+    const dec = e.target.closest('.qty-dec');
+    const inc = e.target.closest('.qty-inc');
+    const removeBtn = e.target.closest('[data-remove]');
+    if (dec) {
+      const parent = dec.closest('.qty-controls');
+
+      const id = parent.getAttribute('data-id');
+      if (CART[id]) {
+        CART[id].qty = Math.max(1, CART[id].qty - 1);
+        saveCart();
+        renderCartList();
+      }
+    } else if (inc) {
+      const parent = inc.closest('.qty-controls');
+      const id = parent.getAttribute('data-id');
+      if (CART[id]) {
+        CART[id].qty += 1;
+        saveCart();
+        renderCartList();
+      }
+    } else if (removeBtn) {
+      const id = removeBtn.getAttribute('data-remove');
+      delete CART[id];
+      saveCart();
+      renderCartList();
+
+      renderProducts();
+      updateCartCountUI();
+    }
+  });
+
+  /* -------------- Checkout validation & Paystack ---------- */
+  const checkoutForm = document.getElementById('checkoutForm');
+  const payNowBtn = document.getElementById('payNow');
+
+  function validateCheckoutForm() {
+    const required = ['firstName','lastName','email','phone','address','delivery'];
+    const data = {};
+    let ok = true;
+    required.forEach(name=>{
+      const el = document.getElementById(name);
+
+      if (!el || !el.value.trim()) { ok = false; el && el.classList.add('invalid'); } else { el && el.classList.remove('invalid'); data[name] = el.value.trim(); }
+    });
+
+    // basic email check
+    const em = document.getElementById('email').value.trim();
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { ok = false; document.getElementById('email').classList.add('invalid'); }
+
+    // phone basic check
+    const ph = document.getElementById('phone').value.trim();
+    if (ph && ph.length < 7) { ok = false; document.getElementById('phone').classList.add('invalid'); }
+
+
+    return { ok, data };
+  }
+
+  // Paystack integration (test mode)
+  // IMPORTANT: Replace publicKey with your Paystack test public key (pk_test_...)
+  const PAYSTACK_PUBLIC_KEY = 'pk_test_4fff2357544b50b92b8d47fb597adf3c22c622b7';
+
+  payNowBtn.addEventListener('click', () => {
+    const cartKeys = Object.keys(CART);
+    if (cartKeys.length === 0) {
+      alert('Your cart is empty. Add at least one product.');
+      return;
+    }
+    const { ok, data } = validateCheckoutForm();
+    if (!ok) {
+      alert('Please fill all required form fields correctly before proceeding.');
+
+      return;
+    }
+
+    // calculate total in kobo
+    const delivery = data.delivery;
+    const amountNGN = calculateCartTotal(delivery);
+    const amountKobo = amountNGN * 100; // Paystack requires kobo
+
+    // prepare metadata: list of items
+    const items = cartKeys.map(id => {
+      const e = CART[id];
+      return { id: e.product.id, title: e.product.title, unit: e.product.price, qty: e.qty, lineTotal: e.product.price * e.qty };
+    });
+
+    // open paystack inline
+    const handler = PaystackPop.setup({
+      key: PAYSTACK_PUBLIC_KEY,
+      email: data.email,
+
+      amount: amountKobo,
+      currency: 'NGN',
+      metadata: {
+        custom_fields: [
+          { display_name: "Full name", variable_name: "full_name", value: data.firstName + ' ' + data.lastName },
+          { display_name: "Phone", variable_name: "phone", value: data.phone },
+        ],
+        items
+      },
+      onClose: function(){
+        // user closed payment popup
+        // no action necessary
+      },
+      callback: function(response){
+        // response.reference contains Paystack reference
+        // Build summary and show summary modal:
+        showSummaryModal(data.firstName + ' ' + data.lastName, items, amountNGN);
+        // Clear cart after success
+        CART = {};
+        saveCart();
+        renderProducts();
+        updateCartCountUI();
+        closeCartModal();
+      }
+    });
+
+    handler.openIframe();
+  });
+
+  /* -------------- Summary modal ---------- */
+  const summaryModal = document.getElementById('summaryModal');
+  const summaryContent = document.getElementById('summaryContent');
+  document.getElementById('closeSummary').addEventListener('click', ()=> {
+    summaryModal.style.display = 'none';
+    document.body.style.overflow = '';
+  });
+
+  function showSummaryModal(customerName, items, total, reference) {
+    const listHtml = items.map(it => `<li>${it.title} — qty: ${it.qty} — ${formatCurrency(it.lineTotal)}</li>`).join('');
+    summaryContent.innerHTML = `
+      <p style="font-weight:800">Hi ${customerName}, your payment was successful.</p>
+      <p class="muted">Reference: <strong>$
+
+{reference}</strong></p>
+      <p style="margin-top:8px;font-weight:700">Order summary</p>
+      <ul style="margin:8px 0 0 18px;">${listHtml}</ul>
+      <p style="margin-top:10px;font-weight:800">Total paid: ${formatCurrency(total)}</p>
+      <p class="muted" style="margin-top:8px">A copy of your receipt has been sent to the email (demo). In production verify the transaction server-side.</p>
+    `;
+    summaryModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* -------------- Misc startup ---------- */
+  (function init(){
+    // populate product grid
+    renderProducts();
+    updateCartCountUI();
+    
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+    // update cart total when delivery option changes
+    document.getElementById('delivery').addEventListener('change', ()=>{
+      cartTotalEl.textContent = formatCurrency(calculateCartTotal(document.getElementById('delivery').value));
+    });
+
+    // simple focus helpers for validation
+    document.querySelectorAll('#checkoutForm input, #checkoutForm select').forEach(el=>{
+      el.addEventListener('input', ()=>el.classList.remove('invalid'));
+    });
+  })();
+
+
+  // Close summary modal on backdrop click
+  summaryModal.addEventListener('click', (ev)=> { if (ev.target === summaryModal) { summaryModal.style.display = 'none'; document.body.style.overflow = ''; } });
+
+  </script>
+</body>
+</html>
